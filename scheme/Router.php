@@ -1,10 +1,6 @@
 <?php
 defined('APP_ROOT') OR exit('No direct script access allowed');
 
-/**
- * Simple Router Class based on LavaLust
- * Ronald M. Marasigan
- */
 class Router
 {
     private array $routes = [];
@@ -27,7 +23,7 @@ class Router
 
     public function get(string $path, string|callable $handler, array $middleware = []): self
     {
-        $this->commit_pending_route(); // save previous if any
+        $this->commit_pending_route();  
 
         $this->pending_route = [
             'method'     => 'GET',
@@ -136,7 +132,7 @@ class Router
         $new_routes = array_slice($this->routes, $previous_count);
 
         foreach ($new_routes as &$route) {
-            // Apply prefix
+             
             if (!empty($attributes['prefix'])) {
                 $prefix = trim($attributes['prefix'], '/');
                 if ($prefix !== '') {
@@ -144,8 +140,7 @@ class Router
                 }
             }
 
-            // Merge middleware
-            if (!empty($attributes['middleware'])) {
+if (!empty($attributes['middleware'])) {
                 $route['middleware'] = array_merge(
                     (array) $attributes['middleware'],
                     $route['middleware'] ?? []
@@ -206,6 +201,12 @@ class Router
 
         if (str_starts_with($uri, $base_path)) {
             $uri = substr($uri, strlen($base_path) - 1) ?: '/';
+        }
+
+        if ($uri === '/index.php') {
+            $uri = '/';
+        } elseif (str_starts_with($uri, '/index.php/')) {
+            $uri = substr($uri, strlen('/index.php'));
         }
 
         $uri = trim($uri, '/');
@@ -299,7 +300,7 @@ class Router
                         }
                     }
                     else {
-                        // Completely invalid type
+                         
                         if (defined('IS_DEV') && IS_DEV) {
                             throw new RuntimeException(
                                 "Middleware must be callable or string filename. Got: " . gettype($mw)
@@ -367,7 +368,7 @@ class Router
         $file = $handler;
 
         if (str_starts_with($file, '/') || preg_match('#^[A-Z]:[\\\\/]#i', $file)) {
-            // keep as is
+             
         } elseif (str_starts_with($file, './') || str_starts_with($file, '../')) {
             $file = __DIR__ . '/' . ltrim($file, './');
         } else {
@@ -395,3 +396,4 @@ class Router
         exit;
     }
 }
+

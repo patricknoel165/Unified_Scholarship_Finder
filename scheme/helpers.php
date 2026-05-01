@@ -1,11 +1,8 @@
 <?php
 defined('APP_ROOT') OR exit('No direct script access allowed');
-/**
- * Global Helper Functions
- */
+
 session_start();
 
-//get base url
 function base_url(): string
 {
     $scheme = (
@@ -20,25 +17,20 @@ function base_url(): string
     return $scheme . '://' . $host . ($path ? $path : '') . '/';
 }
 
-
-//generate url based on BASE_URL
 function url(string $path = ''): string
 {
     return rtrim(base_url(), '/') . '/' . ltrim($path, '/');
 }
 
-//generate csrf field
 function csrf_field() {
     $router = new Router();
     return $router->csrf_field();
 }
 
-//set session flash data
 function set_flash(string $key, string $message): void {
     $_SESSION['flash'][$key] = $message;
 }
 
-//get session flash data
 function get_flash(string $key): ?string {
     if (isset($_SESSION['flash'][$key])) {
         $msg = $_SESSION['flash'][$key];
@@ -48,7 +40,6 @@ function get_flash(string $key): ?string {
     return null;
 }
 
-//json response
 function json_response($data, int $status = 200): never {
     http_response_code($status);
     header('Content-Type: application/json');
@@ -56,13 +47,11 @@ function json_response($data, int $status = 200): never {
     exit;
 }
 
-//Database connection
 function db() {
     $db = new Database();
     return $db;
 }
 
-//escape output
 function esc($var, $double_encode = TRUE): string|array
 {
     if (empty($var))
@@ -83,7 +72,6 @@ function esc($var, $double_encode = TRUE): string|array
 		return htmlspecialchars($var, ENT_QUOTES, 'utf-8', $double_encode);
 }
 
-//get segments
 function segment($seg)
 {
     $parts = is_int($seg) ? explode('/', $_SERVER['REQUEST_URI']) : FALSE;

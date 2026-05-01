@@ -1,12 +1,12 @@
 <?php
 
-// Global middleware (optional)
+ 
 $router->add_global_middleware(function ($method, $params) {
     error_log("Request: $method " . $_SERVER['REQUEST_URI']);
     return true;
 });
 
-// Admin group with prefix and extra middleware
+ 
 $router->group([
     'prefix'     => 'admin',
     'middleware' => [
@@ -28,7 +28,7 @@ $router->group([
         echo $id ? "Admin viewing user $id" : "Admin user list";
     });
 
-    // Nested group (prefix stacks → /admin/api/users)
+     
     $router->group(['prefix' => 'api'], function ($router) {
         $router->get('/users', function () {
             echo "API: List users (admin only)";
@@ -36,7 +36,7 @@ $router->group([
     });
 });
 
-// Public routes (no prefix)
+ 
 $router->get('/', function() {
     echo 'Homapage';
 });
@@ -46,7 +46,7 @@ $router->get('/profile/{username?}', function ($username = null) {
 });
 
 $router->post('/login', function () {
-    // ... login logic ...
+     
     echo "Logged in!";
 });
 
